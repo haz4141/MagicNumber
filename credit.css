@@ -1,0 +1,12 @@
+.credit {
+    margin-top: var(--spacing-sm);
+    font-size: 1.1rem;
+    color: var(--accent-red);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.credit strong {
+    color: var(--accent-red);
+    text-shadow: var(--glow-red);
+}

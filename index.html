@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mystical 1089 - A Mathematical Magic Trick</title>
+    <meta name="description"
+        content="Experience the ancient mathematical magic of 1089. A mystical number prediction game that will leave you spellbound.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="magic-bg">
+        <div class="stars"></div>
+        <div class="mystical-orbs"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="magic-circle">
+                <div class="inner-circle"></div>
+                <div class="rune rune-1">✦</div>
+                <div class="rune rune-2">✧</div>
+                <div class="rune rune-3">✦</div>
+                <div class="rune rune-4">✧</div>
+            </div>
+            <h1 class="title">The Mystical 1089</h1>
+            <p class="subtitle">An Ancient Mathematical Prophecy</p>
+        </header>
+
+        <!-- Game Area -->
+        <main class="game-area">
+            <!-- Step 1: Initial Input -->
+            <div class="step step-1 active" id="step1">
+                <div class="card">
+                    <div class="card-glow"></div>
+                    <h2 class="step-title">Step 1: Choose Your Number</h2>
+                    <p class="instruction">Think of a 3-digit number where the first and last digits differ by at least
+                        2</p>
+                    <div class="input-group">
+                        <input type="text" id="number1" maxlength="3" placeholder="e.g., 421" class="magic-input">
+                        <button onclick="validateStep1()" class="magic-btn">
+                            <span class="btn-text">Continue</span>
+                            <span class="btn-glow"></span>
+                        </button>
+                    </div>
+                    <p class="hint">✨ Examples: 421, 832, 951</p>
+                </div>
+            </div>
+
+            <!-- Step 2: Reverse -->
+            <div class="step step-2" id="step2">
+                <div class="card">
+                    <div class="card-glow"></div>
+                    <h2 class="step-title">Step 2: The Reversal</h2>
+                    <p class="instruction">Now reverse your number</p>
+                    <div class="number-display">
+                        <span class="original-number" id="originalNum"></span>
+                        <span class="arrow">→</span>
+                        <span class="reversed-number" id="reversedNum"></span>
+                    </div>
+                    <button onclick="goToStep3()" class="magic-btn">
+                        <span class="btn-text">Next</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Subtraction -->
+            <div class="step step-3" id="step3">
+                <div class="card">
+                    <div class="card-glow"></div>
+                    <h2 class="step-title">Step 3: The Subtraction</h2>
+                    <p class="instruction">Subtract the smaller from the larger</p>
+                    <div class="calculation">
+                        <div class="calc-line">
+                            <span id="largerNum"></span>
+                            <span class="operator">−</span>
+                            <span id="smallerNum"></span>
+                        </div>
+                        <div class="calc-divider"></div>
+                        <div class="calc-result" id="subResult"></div>
+                    </div>
+                    <button onclick="goToStep4()" class="magic-btn">
+                        <span class="btn-text">Continue the Magic</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Second Reversal -->
+            <div class="step step-4" id="step4">
+                <div class="card">
+                    <div class="card-glow"></div>
+                    <h2 class="step-title">Step 4: Reverse Again</h2>
+                    <p class="instruction">Reverse the result once more</p>
+                    <div class="number-display">
+                        <span class="original-number" id="subResultDisplay"></span>
+                        <span class="arrow">→</span>
+                        <span class="reversed-number" id="reversedSubResult"></span>
+                    </div>
+                    <button onclick="goToStep5()" class="magic-btn">
+                        <span class="btn-text">Final Step</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 5: Final Addition -->
+            <div class="step step-5" id="step5">
+                <div class="card">
+                    <div class="card-glow"></div>
+                    <h2 class="step-title">Step 5: The Final Summoning</h2>
+                    <p class="instruction">Add the two numbers together</p>
+                    <div class="calculation">
+                        <div class="calc-line">
+                            <span id="num1Display"></span>
+                            <span class="operator">+</span>
+                            <span id="num2Display"></span>
+                        </div>
+                        <div class="calc-divider"></div>
+                        <div class="calc-result" id="finalResult"></div>
+                    </div>
+                    <button onclick="revealPrediction()" class="magic-btn reveal-btn">
+                        <span class="btn-text">Reveal the Prophecy</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Revelation -->
+            <div class="step step-6" id="step6">
+                <div class="revelation-card">
+                    <div class="prophecy-glow"></div>
+                    <h2 class="revelation-title">The Ancient Prophecy Revealed!</h2>
+                    <div class="crystal-ball">
+                        <div class="ball-shine"></div>
+                        <div class="predicted-number">1089</div>
+                        <div class="mystical-particles"></div>
+                    </div>
+                    <p class="revelation-text">
+                        No matter which number you chose, the universe always guides us to <strong>1089</strong>!
+                    </p>
+                    <p class="magic-explanation">
+                        This is the ancient mathematical magic of 1089 - a mystical constant that emerges from the
+                        cosmic dance of numbers.
+                    </p>
+                    <button onclick="resetGame()" class="magic-btn restart-btn">
+                        <span class="btn-text">Try Another Number</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>✨ The magic lies not in the trick, but in the mathematics ✨</p>
+            <p class="credit">Developed by <strong>HazTech Digital 2026</strong></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
